@@ -11,32 +11,46 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Run tests
+    name: Run tests (${{ matrix.agent }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - agent: current
+            go: '1.26.x'
+            modfile: go.mod
+          # Go 1.20 is the last release that runs on Windows 7, 8, 2008 and 2012.
+          - agent: compatible
+            go: '1.20.14'
+            modfile: go.compatible.mod
+    env:
+      GOTOOLCHAIN: local
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.26.x'
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: '*.sum'
 
       - name: Ensure linux agent compiles
         run: |
           ARCHS='amd64 386 arm64 arm'
           for i in ${ARCHS}; do
-            env CGO_ENABLED=0 GOOS=linux GOARCH=${i} go build -ldflags "-s -w"
+            env CGO_ENABLED=0 GOOS=linux GOARCH=${i} go build -modfile=${{ matrix.modfile }} -ldflags "-s -w"
           done
       
       - name: Ensure windows agent compiles
         run: |
           ARCHS='amd64 386'
           for i in ${ARCHS}; do
-            env CGO_ENABLED=0 GOOS=windows GOARCH=${i} go build -ldflags "-s -w"
+            env CGO_ENABLED=0 GOOS=windows GOARCH=${i} go build -modfile=${{ matrix.modfile }} -ldflags "-s -w"
           done
       
       - name: Ensure mac agent compiles
         run: |
           ARCHS='amd64 arm64'
           for i in ${ARCHS}; do
-            env CGO_ENABLED=0 GOOS=darwin GOARCH=${i} go build -ldflags "-s -w"
+            env CGO_ENABLED=0 GOOS=darwin GOARCH=${i} go build -modfile=${{ matrix.modfile }} -ldflags "-s -w"
           done
