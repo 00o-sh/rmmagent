@@ -1,6 +1,6 @@
 module github.com/amidaware/rmmagent
 
-go 1.20
+go 1.26.0
 
 require (
 	github.com/StackExchange/wmi v1.2.1
@@ -16,8 +16,8 @@ require (
 	github.com/ugorji/go/codec v1.2.12
 	github.com/wh1te909/go-win64api v0.0.0-20230802051600-21b24f62e846
 	github.com/wh1te909/trmm-shared v0.0.0-20220227075846-f9f757361139
-	golang.org/x/net v0.33.0 // indirect
-	golang.org/x/sys v0.28.0
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/sys v0.51.0
 )
 
 require (
@@ -34,7 +34,7 @@ require (
 	github.com/kardianos/service v1.2.2
 	github.com/shirou/gopsutil/v4 v4.25.2
 	github.com/spf13/viper v1.19.0
-	golang.org/x/text v0.21.0
+	golang.org/x/text v0.45.0
 )
 
 require (
@@ -73,9 +73,9 @@ require (
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	go.uber.org/atomic v1.9.0 // indirect
 	go.uber.org/multierr v1.9.0 // indirect
-	golang.org/x/crypto v0.31.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/exp v0.0.0-20230905200255-921286631fa9 // indirect
-	golang.org/x/sync v0.10.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
 	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c // indirect
 	gopkg.in/ini.v1 v1.67.0 // indirect
 	gopkg.in/toast.v1 v1.0.0-20180812000517-0a84660828b2 // indirect
